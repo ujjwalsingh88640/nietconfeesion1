@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CampusWhisper — Anonymous Campus Social</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════ NAVBAR ═══ -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#" onclick="showHome()">
+        <span class="logo-mark">◈</span> CampusWhisper
+      </a>
+      <div class="nav-links">
+        <a href="#" onclick="openSection('academics')">📚 Academics</a>
+        <a href="#" onclick="openSection('confessions')">💌 Confessions</a>
+        <a href="#" onclick="openSection('lostandfound')">🎒 Lost &amp; Found</a>
+        <a href="#" onclick="openSection('buzz')">🎤 Buzz</a>
+      </div>
+      <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#" onclick="openSection('academics');toggleMobileMenu()">📚 Academics</a>
+      <a href="#" onclick="openSection('confessions');toggleMobileMenu()">💌 Confessions</a>
+      <a href="#" onclick="openSection('lostandfound');toggleMobileMenu()">🎒 Lost &amp; Found</a>
+      <a href="#" onclick="openSection('buzz');toggleMobileMenu()">🎤 Campus Buzz</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════ TOAST ═══ -->
+  <div id="toast" class="toast"></div>
+
+  <!-- ═══════════════════════════════════════════════ HOME ═══ -->
+  <div id="homePage">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg-orbs">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge">✦ Your campus. Uncensored.</div>
+        <h1 class="hero-title">Speak freely.<br/><span class="gradient-text">Stay anonymous.</span></h1>
+        <p class="hero-sub">A safe space for your college's unfiltered thoughts — doubts, confessions, lost items, and everything in between. No account. No judgment.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="document.getElementById('sections').scrollIntoView({behavior:'smooth'})">Explore Sections ↓</button>
+          <button class="btn-ghost" onclick="openSection('confessions')">Share Anonymously →</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span id="statPosts">0</span><small>Posts</small></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span id="statComments">0</span><small>Replies</small></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span>∞</span><small>Anonymous</small></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="floating-card fc1">
+          <span class="fc-icon">💌</span>
+          <p>"I've had a crush on the person in the back row for 3 semesters..."</p>
+          <small>Confessions · just now</small>
+        </div>
+        <div class="floating-card fc2">
+          <span class="fc-icon">📚</span>
+          <p>"Anyone have notes for CHEM301 mid-semester? Mine are a mess lol"</p>
+          <small>Academics · 2m ago</small>
+        </div>
+        <div class="floating-card fc3">
+          <span class="fc-icon">🎒</span>
+          <p>"Lost: Black hoodie near the library. Please help 🙏"</p>
+          <small>Lost &amp; Found · 5m ago</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Cards -->
+    <section class="sections-grid" id="sections">
+      <div class="section-label">— Choose a space</div>
+      <div class="cards-row">
+
+        <div class="section-card card-academics" onclick="openSection('academics')">
+          <div class="card-glow"></div>
+          <div class="card-icon-wrap"><span>📚</span></div>
+          <h3>Academics</h3>
+          <p>Post doubts, share notes, ask questions. Your academic lifeline — anonymous and judgment-free.</p>
+          <div class="card-tags"><span>Doubts</span><span>Notes</span><span>Help</span></div>
+          <div class="card-arrow">→</div>
+        </div>
+
+        <div class="section-card card-confessions" onclick="openSection('confessions')">
+          <div class="card-glow"></div>
+          <div class="card-icon-wrap"><span>💌</span></div>
+          <h3>Confessions</h3>
+          <p>Share what you can't say out loud. Crushes, regrets, secrets — this is your vault.</p>
+          <div class="card-tags"><span>Secrets</span><span>Crushes</span><span>Feels</span></div>
+          <div class="card-arrow">→</div>
+        </div>
+
+        <div class="section-card card-lostandfound" onclick="openSection('lostandfound')">
+          <div class="card-glow"></div>
+          <div class="card-icon-wrap"><span>🎒</span></div>
+          <h3>Lost &amp; Found</h3>
+          <p>Lost something? Found something? Connect with campus strangers to reunite items with owners.</p>
+          <div class="card-tags"><span>Items</span><span>Location</span><span>Contact</span></div>
+          <div class="card-arrow">→</div>
+        </div>
+
+        <div class="section-card card-buzz" onclick="openSection('buzz')">
+          <div class="card-glow"></div>
+          <div class="card-icon-wrap"><span>🎤</span></div>
+          <h3>Campus Buzz</h3>
+          <p>Memes, hot takes, announcements. The campus pulse — raw, real, and unfiltered.</p>
+          <div class="card-tags"><span>Memes</span><span>Opinions</span><span>News</span></div>
+          <div class="card-arrow">→</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <span class="footer-logo">◈ CampusWhisper</span>
+        <span class="footer-note">No accounts. No tracking. Just vibes.</span>
+        <span class="footer-copy">Built with 🖤 for college life</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ SECTION PAGE ═══ -->
+  <div id="sectionPage" class="hidden">
+    <div class="section-hero" id="sectionHero">
+      <button class="back-btn" onclick="showHome()">← Back</button>
+      <div class="section-hero-inner">
+        <span class="section-hero-icon" id="sectionIcon"></span>
+        <div>
+          <h2 id="sectionTitle"></h2>
+          <p id="sectionDesc"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Posts Feed -->
+    <div class="feed-container">
+      <div id="postsContainer"></div>
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">🌙</div>
+        <h3>No posts yet…</h3>
+        <p>Be the first to post in this section.</p>
+        <button class="btn-primary" onclick="openPostModal()">+ Create Post</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ FAB ═══ -->
+  <button class="fab" id="fab" onclick="openPostModal()" title="New Post">
+    <span class="fab-icon">+</span>
+    <span class="fab-label">Post</span>
+  </button>
+
+  <!-- ═══════════════════════════════════════════════ POST MODAL ═══ -->
+  <div id="postModal" class="modal-overlay hidden" onclick="handleOverlayClick(event,'postModal')">
+    <div class="modal-box" id="postModalBox">
+      <div class="modal-header">
+        <h3 id="modalTitle">Create Post</h3>
+        <button class="modal-close" onclick="closePostModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Dynamic form injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ COMMENT MODAL ═══ -->
+  <div id="commentModal" class="modal-overlay hidden" onclick="handleOverlayClick(event,'commentModal')">
+    <div class="modal-box modal-box-wide" id="commentModalBox">
+      <div class="modal-header">
+        <h3>💬 Replies</h3>
+        <button class="modal-close" onclick="closeCommentModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="commentPostPreview"></div>
+        <div id="commentsList"></div>
+        <div class="comment-form">
+          <textarea id="commentText" placeholder="Write a reply… (anonymous by default)" rows="3"></textarea>
+          <div class="comment-form-footer">
+            <input type="text" id="commentName" placeholder="Your name (optional)" maxlength="40"/>
+            <div class="img-upload-wrap">
+              <label for="commentImage" class="img-upload-btn">📎 Image</label>
+              <input type="file" id="commentImage" accept="image/*" onchange="previewCommentImage(event)" style="display:none"/>
+            </div>
+            <button class="btn-primary btn-sm" onclick="submitComment()">Reply →</button>
+          </div>
+          <div id="commentImagePreview" class="img-preview-wrap"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ IMAGE LIGHTBOX ═══ -->
+  <div id="lightbox" class="lightbox hidden" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt=""/>
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
